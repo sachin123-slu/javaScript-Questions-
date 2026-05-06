@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Simple Function of Debounce</title>
+</head>
+<body>
+  <h1>This is debouncing function</h1>
+  <input id="search" placeholder="Write Something!"/>
+
+  <script>
+    let input=document.getElementById('search')
+
+    function debounce(func,delay){
+      let timer;
+      return function(...args){
+        clearTimeout(timer);
+        timer=setTimeout(()=>{
+          func(...args)
+        },delay)
+      }
+    }
+
+    function handleDebounce(search){
+      console.log("The result is :",search)
+    }
+
+    const defunc=debounce(handleDebounce,2000)
+
+    input.addEventListener('input',((e)=>{
+      defunc(e.target.value)
+    }))
+  </script>
+</body>
+</html>

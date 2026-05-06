@@ -1,0 +1,26 @@
+<!-- Throttling-->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <title>Throttling</title>
+ </head>
+ <body>
+  <input type="text" id="search"/>
+  <button id="myId" onclick="newFun()">Hello</button>
+
+  <script>
+    const myThrottle=(fn,d)=>{
+  return function(...args){
+    document.getElementById("myId").disabled=true;
+    setTimeout(()=>{
+      fn()
+    },d)
+  }
+}
+const newFun=myThrottle(()=>{
+  document.getElementById("myId").disabled=false;
+  console.log("User clicked")
+},1000)
+  </script>
+ </body>
+ </html>
